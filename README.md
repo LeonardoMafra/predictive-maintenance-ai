@@ -5,6 +5,8 @@ de leituras de sensores, com dashboard interativo em Streamlit.
 
 ![Visão geral do dashboard](reports/figures/dashboard.png)
 
+**[Testar o dashboard online](https://predictive-maintenance-ai-st.streamlit.app/)**
+
 > Projeto de estudo com dados **sintéticos**. Não use para decisões em
 > equipamentos reais.
 
