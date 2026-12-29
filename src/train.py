@@ -5,6 +5,8 @@ import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import average_precision_score, confusion_matrix
 from sklearn.model_selection import train_test_split
+from sklearn.neighbors import NearestNeighbors
+from sklearn.preprocessing import StandardScaler
 
 from src.preprocessing import build_features
 
@@ -30,8 +32,17 @@ def main():
     print("PR-AUC:", round(average_precision_score(y_test, p), 3))
     print(confusion_matrix(y_test, p >= LIMIAR))
 
+    # Referência para detectar combinações que não existem no treino
+    operacao = X_train[["speed_rpm", "torque_nm"]]
+    escala = StandardScaler().fit(operacao)
+    vizinhos = NearestNeighbors(n_neighbors=1).fit(escala.transform(operacao))
+
     joblib.dump({"modelo": modelo, "limiar": LIMIAR,
-                 "features": list(X.columns)}, MODELO)
+                 "features": list(X.columns),
+                 "escala": escala, "vizinhos": vizinhos,
+                 # Usados pelos gráficos do dashboard
+                 "historico": df,
+                 "teste": X_test.assign(failure=y_test, pontuacao=p)}, MODELO)
     print("Modelo salvo em", MODELO)
 
 

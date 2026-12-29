@@ -9,12 +9,18 @@ MODELO = Path(__file__).resolve().parents[1] / "models" / "modelo.joblib"
 
 
 def prever(dados: pd.DataFrame) -> pd.DataFrame:
-    """Recebe leituras com as colunas originais e devolve pontuação e alarme."""
+    """Recebe leituras com as colunas originais e devolve pontuação e alarmes."""
     pacote = joblib.load(MODELO)
     X = build_features(dados)[pacote["features"]]
     pontuacao = pacote["modelo"].predict_proba(X)[:, 1]
+
+    # Distância até o ponto de treino mais parecido em rotação e torque
+    operacao = pacote["escala"].transform(X[["speed_rpm", "torque_nm"]])
+    distancia = pacote["vizinhos"].kneighbors(operacao)[0][:, 0]
+
     return pd.DataFrame({"pontuacao": pontuacao,
-                         "alarme": pontuacao >= pacote["limiar"]},
+                         "alarme": pontuacao >= pacote["limiar"],
+                         "fora_do_padrao": distancia > 0.5},
                         index=dados.index)
 
 
