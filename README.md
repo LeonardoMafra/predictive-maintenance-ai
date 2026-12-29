@@ -22,7 +22,7 @@ Medidos em 2.000 registros que o modelo não viu no treino, com 68 falhas.
 | Falhas detectadas (recall) | 60 de 68 (88,2%) |
 | Paradas sem aviso | 8 |
 | Alarmes falsos | 40 |
-| Precisão | 60 ÷ (60 + 40) |
+| Precisão | 60,0% |
 | PR-AUC | 0.873 |
 
 ## Comparação de modelos
