@@ -23,7 +23,7 @@ Medidos em 2.000 registros que o modelo não viu no treino, com 68 falhas.
 | Paradas sem aviso | 8 |
 | Alarmes falsos | 40 |
 | Precisão | 60,0% |
-| PR-AUC | 0.873 |
+| PR-AUC | 0,873 |
 
 ## Comparação de modelos
 
@@ -68,7 +68,7 @@ Validação cruzada com 5 divisões, só nos dados de treino.
 ```bash
 conda create -n predictive_maintenance python=3.11 -y
 conda activate predictive_maintenance
-pip install -r requirements.txt
+pip install -r requirements-dev.txt
 python -m src.train
 python -m pytest
 streamlit run app.py
